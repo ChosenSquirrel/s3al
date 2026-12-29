@@ -1,11 +1,11 @@
 # Symbol Recovery Roadmap (`s3al`)
 
-At **database revision `82`**, `s3al` indexes **`52,630` contiguous IDs** (`1..52630`) with **100.00% parity** across DVD/Retail 1.67 and Steam 1.67:
+At **database revision `83`**, `s3al` indexes **`52,630` contiguous IDs** (`1..52630`) across all three active PC distributions — **100.00%** on DVD/Retail 1.67 (`52,630 / 52,630`), **100.00%** on Steam 1.67 (`52,630 / 52,630`), and **99.83%** on EA App 1.69 (`52,539 / 52,630`, covering **100.00%** of every symbol present in `1.0.0.18`):
 
-- **Named symbols:** `26,646` (**50.63%**) — `25,080` functions (**49.11%** of all `51,064` functions), `1,448` vtables, `97` data globals, `21` patch sites
-- **Unnamed functions:** `25,984` (**49.37%**) in `database/functions.csv` (all already callable at runtime by permanent numeric ID via `s3al::resolve(id)`)
+- **Named symbols:** `26,646` (**50.63%**) — `25,080` functions (**49.11%** of all `51,064` functions), `1,448` vtables, `97` data globals, `21` patch sites (`26,620 / 26,646` [**99.90%**] mapped on EA App 1.69)
+- **Unnamed functions:** `25,984` (**49.37%**) in `database/functions.csv` (`25,919 / 25,984` [**99.75%**] mapped on EA App 1.69; all callable at runtime by permanent numeric ID via `s3al::resolve(id)`)
 
-> **Milestone:** more than half of every indexed symbol in `TS3W.exe` 1.67 now has a verified name.
+> **Milestones:** More than half of every indexed symbol in *The Sims 3* now has a verified semantic name, and all three current PC builds (DVD/Retail 1.67, Steam 1.67, and EA App 1.69 `1.0.0.18`) have full binary-wide RVA coverage!
 
 Every remaining unnamed function is accounted for quantitatively by [`tools/census_unnamed.py`](../tools/census_unnamed.py), which splits packed MSVC 8.0 `.rdata` vtables at opcode-validated `.text` immediate-VA constructor xrefs, classifies the entire binary into **7 mutually exclusive, priority-ordered recovery tiers**, and exports prioritized JSON workpacks.
 
@@ -94,13 +94,16 @@ Rounds 68–75 (Waves 118–125) added **`+2,106` net-new verified functions** v
 7. **Phase 7 — Deep Internal Gameplay Subsystems (`Tier 7b`: `4,761` fns):**
    Cluster the remaining 2+-hop internal functions (down from `11,906` at `rev=30`!) by address locality and call-graph community.
 
-## Extending Coverage to EA App `1.69` & Origin `1.69`
+## EA App `1.69` Complete (`99.83%`) & Extending Coverage to Pre-Alder Lake Origin `1.69`
 
-Because `TS3.exe` (1.69) is `.ooa`-encrypted on disk, `s3al` never bundles or implements DRM unpacking. When a contributor produces their own clean in-memory unpacked dump of `TS3.exe` (`ea_169` or `origin_169`) locally for Version Tracking:
+As of **`rev=83` ([PR #7](https://github.com/minervamagicka/s3al/pull/7) by `@ChosenSquirrel`)**, **EA App `1.69` (`TS3.exe` `1.0.0.18`, Alder Lake build `0x6707155C`)** is mapped to **`52,539 / 52,630` (`99.83%`)** — **100.00% of every symbol uniquely present in `1.0.0.18`**. All `91` remaining `null` entries are accounted for (`59` compiled-out `ContentPatch*` launcher patcher functions/vtables, `13` removed XML `TelemetryService` helpers, `9` upgraded `DirtySDK` removals/inlines, `6` removed RTP patcher / `EACommandLine` helpers, `1` COMDAT-folded deleting destructor, and `3` non-function data artifacts in `functions.csv`).
 
-1. Run `tools/match_retail_167.py` (1-to-1 CFG bijection matching) or Ghidra Version Tracking against Retail 1.67 `TS3W.exe` to propagate all `51,064` indexed functions in one pass (matching ~90%+ structurally, mirroring Retail↔Steam's `100.00%` bijection).
-2. Export matched RVAs via `tools/ghidra/export_s3al.py` and merge with `python tools/import_symbols.py <export.json>`.
-3. Verify `python tools/build_db.py`, `python tools/query_db.py --stats`, and `python -m unittest discover -s tests -p "test_*.py" -v`.
+Only **pre-Alder Lake Origin `1.69` (`TS3.exe` `0.2.0.32`, 2015–2024)** remains unmapped (`origin_169`). Because `TS3.exe` (1.69) is `.ooa`-encrypted on disk, `s3al` never bundles or implements DRM unpacking. When a contributor with an archived `0.2.0.32` copy produces their own clean in-memory unpacked dump locally for Version Tracking:
+
+1. Capture the PE header fingerprint via `python tools/inspect_exe.py "C:\Path\To\Origin\TS3.exe" --update-key origin_169`.
+2. Run `tools/match_retail_167.py` (1-to-1 CFG bijection matching) or Ghidra Version Tracking against Retail 1.67 `TS3W.exe` / EA App 1.69 `TS3.exe` to propagate all `~51k` indexed functions.
+3. Export matched RVAs via `tools/ghidra/export_s3al.py` and merge with `python tools/import_symbols.py <export.json>`.
+4. Verify `python tools/build_db.py`, `python tools/query_db.py --stats`, and `python -m unittest discover -s tests -p "test_*.py" -v`.
 
 ## Quality & Contribution Rules
 

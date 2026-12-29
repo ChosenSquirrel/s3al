@@ -13,12 +13,12 @@
 
 The Sims 3 Address Library exists because TS3 is experiencing a veritable renaissance of native `.asi` mods (mostly driven by AI being able to massively speed up production, but I digress), and this has illuminated an interesting and annoying issue; the PC playerbase is split across three different final executables whose function and global variable addresses don't line up nicely, meaning that some `.asi` mods will just end up flat-out not working on certain copies of the game.
 
-| Build | Executable | Internal Version | `TimeDateStamp` | `SizeOfImage` | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **DVD / Retail 1.67** | `TS3W.exe` | `0.2.0.209` | `0x52D872DA` | `0x00E5B000` | Verified (`2014-01-17`, clean `.text`) |
-| **Steam 1.67** | `TS3W.exe` | `0.0.0.32` | `0x52DEC247` | `0x00E5A000` | Verified (`2014-01-21`, clean `.text`) |
-| **EA App 1.69 (Current)** | `TS3.exe` | `1.0.0.18` | `0x6707155C` | `0x00EB5000` | Verified (`2024-10-09` Alder Lake patch, `.ooa` encrypted on disk) |
-| **Origin / Legacy 1.69** | `TS3.exe` | `0.2.0.32` | *N/A* | *N/A* | Pre-Alder Lake 1.69 (`2015–2024`) — [see Contributing](#contributing--help-wanted) |
+| Build | Executable | Internal Version | `TimeDateStamp` | `SizeOfImage` | Coverage (`rev=83`) | Notes |
+| :--- | :--- | :--- | :--- | :--- | ---: | :--- |
+| **DVD / Retail 1.67** | `TS3W.exe` | `0.2.0.209` | `0x52D872DA` | `0x00E5B000` | **`52,630 / 52,630` (100.00%)** | Verified (`2014-01-17`, clean `.text`) |
+| **Steam 1.67** | `TS3W.exe` | `0.0.0.32` | `0x52DEC247` | `0x00E5A000` | **`52,630 / 52,630` (100.00%)** | Verified (`2014-01-21`, clean `.text`) |
+| **EA App 1.69 (Current)** | `TS3.exe` | `1.0.0.18` | `0x6707155C` | `0x00EB5000` | **`52,539 / 52,630` (99.83%)** | Verified (`2024-10-09` Alder Lake patch, `.ooa` encrypted on disk; 100% of EA-present symbols mapped) |
+| **Origin / Legacy 1.69** | `TS3.exe` | `0.2.0.32` | *N/A* | *N/A* | *Pending PE* | Pre-Alder Lake 1.69 (`2015–2024`) — [see Contributing](#contributing--help-wanted) |
 
 Now, instead of hardcoding version-specific hex addresses in `.asi` code (or maintaining three separate builds of every mod), `.asi` developers can instead query **`s3al`** using permanent numeric IDs. At startup, `s3al.asi` fingerprints the running executable in memory (even if patched with the 4GB/LAA patch) and resolves each ID to the exact runtime address for the player's game version.
 
@@ -116,7 +116,7 @@ All address data lives in human-readable JSON under [`database/`](database/) so 
 - [`database/versions.json`](database/versions.json), in-memory PE header fingerprints (`TimeDateStamp`, `SizeOfImage`, `AddressOfEntryPoint`) for each supported executable.
 - [`database/addresses.json`](database/addresses.json), master named symbol & RVA registry (`address - 0x00400000`) keyed by permanent `uint32` ID (emits C++ constants into `include/s3al_ids.hpp`).
 - [`database/functions.csv`](database/functions.csv), SKSE-style full-binary index of unnamed 1-to-1 CFG-verified functions across builds (`s3al::resolve(id)` works immediately on any indexed function without waiting for a naming PR; naming one later via `import_symbols.py` promotes its permanent ID into `addresses.json`).
-- [`docs/SYMBOL_RECOVERY_ROADMAP.md`](docs/SYMBOL_RECOVERY_ROADMAP.md), quantitative 7-tier plan for mapping the remaining ~41k unnamed functions (run `python tools/census_unnamed.py --exe TS3W.exe --export-workpacks workpacks/` to generate prioritized Ghidra workpacks).
+- [`docs/SYMBOL_RECOVERY_ROADMAP.md`](docs/SYMBOL_RECOVERY_ROADMAP.md), quantitative 7-tier plan for mapping the remaining ~26k unnamed functions (`26,646 / 52,630` [**50.63%**] already named; run `python tools/census_unnamed.py --exe TS3W.exe --export-workpacks workpacks/` to generate prioritized Ghidra workpacks).
 
 > **Golden Rule of IDs:** Once an `id` is published in a release, **never delete or reuse it**. Renaming `name` or `cpp_identifier` as reverse engineering improves is 100% safe and won't break existing compiled `.asi` mods!
 
@@ -183,7 +183,7 @@ Community contributions, whether you're sharing reverse-engineered function/glob
 
 ### Help Wanted: Pre-Alder Lake 1.69 (`TS3.exe` `0.2.0.32`, 2015–2024)
 
-In January 2025 (compiled October 2024), EA pushed the Alder Lake CPU patch (`1.0.0.18`) to EA App 1.69, which is already verified in `s3al`. However, some players still run older offline/archived **Origin 1.69 (`0.2.0.32`)** installations from before the Alder Lake update!
+In January 2025 (compiled October 2024), EA pushed the Alder Lake CPU patch (`1.0.0.18`) to EA App 1.69, which is already **99.83% mapped (`52,539 / 52,630` — 100% of every symbol present in `1.0.0.18`)** in `s3al` alongside DVD/Retail 1.67 and Steam 1.67 (`100.00%`). That leaves older offline/archived **Origin 1.69 (`0.2.0.32`)** installations from before the Alder Lake update as the final unmapped PC build!
 
 **If you have an untouched pre-Alder Lake 1.69 `TS3.exe`, please consider helping out so we can improve compatibility!**
 1. Run `python tools/inspect_exe.py "C:\Path\To\TS3.exe"` and open an Issue or Pull Request with the printed JSON output so we can lock in the `origin_169` PE fingerprint in [`database/versions.json`](database/versions.json).
