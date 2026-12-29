@@ -67325,7 +67325,7 @@ inline constexpr uint32_t Network_Telemetry_Construct = 23163u;
 
 // [function] TelemetryService_Dtor | void __thiscall TelemetryService_Dtor(void *this)
 // [verified: Ghidra decompile (Retail 1.67); Steam 1.67 1-to-1 CFG bijection] Destructor called by TelemetryService_DeletingDtor
-// RVAs: retail_167=0x00492370, steam_167=0x00492ED0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00492370, steam_167=0x00492ED0, ea_169=0x00493580, origin_169=unmapped
 inline constexpr uint32_t TelemetryService_Dtor = 23164u;
 
 // [function] TelemetryService_Init | bool __thiscall TelemetryService_Init(void *this)
@@ -76880,7 +76880,7 @@ inline constexpr uint32_t ContentPatchUpdater_Adj24_DeletingDtor = 27274u;
 
 // [function] ContentPatchUpdater_Adj8_DeletingDtor | uint32_t * ContentPatchUpdater_Adj8_DeletingDtor(uint8_t param_1)
 // Wave 96: parallel expanded subobject & inline-allocated vtables: Exclusive slot 0 scalar deleting destructor of vt_ContentPatchUpdater_Adj8.
-// RVAs: retail_167=0x005906A0, steam_167=0x00591C80, ea_169=0x0038A3C0, origin_169=unmapped
+// RVAs: retail_167=0x005906A0, steam_167=0x00591C80, ea_169=unmapped, origin_169=unmapped
 inline constexpr uint32_t ContentPatchUpdater_Adj8_DeletingDtor = 27275u;
 
 // [function] ContentPatchUpdater_Adj20_DeletingDtor | uint32_t * ContentPatchUpdater_Adj20_DeletingDtor(uint8_t param_1)
@@ -80235,7 +80235,7 @@ inline constexpr uint32_t SIGS_BuildNetworkErrorMessage = 28808u;
 
 // [function] ProtoHttpManager_CustomHeaderCallback | void ProtoHttpManager_CustomHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
 // Round 70 (unseen Tier-4 & tight .obj): Registered as the 6-parameter callback (2nd argument) to DirtySDK_HttpManagerCallback in ProtoHttpManager_CreateAndConfigure; forwards to s3al_fn_28814, which handles 'host', 'http', and 'transfer-encoding'.
-// RVAs: retail_167=0x005F2FD0, steam_167=0x005F47F0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x005F2FD0, steam_167=0x005F47F0, ea_169=0x005F1BC0, origin_169=unmapped
 inline constexpr uint32_t ProtoHttpManager_CustomHeaderCallback = 28815u;
 
 // [function] ProtoHttpManager_CreateAndConfigure | uint32_t ProtoHttpManager_CreateAndConfigure(uint32_t *param_1,char param_2)
@@ -115375,7 +115375,7 @@ inline constexpr uint32_t AudioDsp_Delay_GetDescriptor = 46623u;
 
 // [function] AudioDsp_DistortionClip_GetSize | uint32_t AudioDsp_DistortionClip_GetSize(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: AudioDSP DistortionClip descriptor slot -4 returns fixed instance size 0x30 bytes.
-// RVAs: retail_167=0x00AF0B90, steam_167=0x00AEFED0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00AF0B90, steam_167=0x00AEFED0, ea_169=0x00BA3570, origin_169=unmapped
 inline constexpr uint32_t AudioDsp_DistortionClip_GetSize = 46624u;
 
 // [function] AudioDsp_DistortionClip_Process | uint32_t AudioDsp_DistortionClip_Process(int param_1,int param_2)
@@ -123325,12 +123325,12 @@ inline constexpr uint32_t DirtySDK_SocketControl = 48741u;
 
 // [function] DirtySDK_SocketLookup_Free | void DirtySDK_SocketLookup_Free(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketLookupFree: atomically flags lookup complete via InterlockedExchange and frees 'dsoc' hostent block when released.
-// RVAs: retail_167=0x00B6F9D0, steam_167=0x00B6F030, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B6F9D0, steam_167=0x00B6F030, ea_169=0x00B6FBF0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_SocketLookup_Free = 48742u;
 
 // [function] DirtySDK_SocketLookup_Thread | uint32_t DirtySDK_SocketLookup_Thread(uint32_t *param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtynetwin.c _SocketLookupThread: runs gethostbyname() on worker thread, stores IPv4 result, and frees 'dsoc' block if caller already released it.
-// RVAs: retail_167=0x00B6FA10, steam_167=0x00B6F070, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B6FA10, steam_167=0x00B6F070, ea_169=0x00B6FC00, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_SocketLookup_Thread = 48743u;
 
 // [function] DirtySDK_SocketLookup | uint32_t * DirtySDK_SocketLookup(uint8_t *param_1,int param_2)
@@ -123365,7 +123365,7 @@ inline constexpr uint32_t DirtySDK_NetLib_Thread = 48749u;
 
 // [function] DirtySDK_NetTick_PerfCounter | void DirtySDK_NetTick_PerfCounter(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK dirtylibwin.c _NetTickPerfCounter: computes millisecond tick via QueryPerformanceCounter divided by cached frequency per millisecond.
-// RVAs: retail_167=0x00B700F0, steam_167=0x00B6F750, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B700F0, steam_167=0x00B6F750, ea_169=0x00B70870, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_NetTick_PerfCounter = 48750u;
 
 // [function] DirtySDK_NetTick | void DirtySDK_NetTick(void)
@@ -123410,7 +123410,7 @@ inline constexpr uint32_t DirtySDK_NetLibDestroy = 48758u;
 
 // [function] DirtySDK_ProtoSSL_MatchHostname | void DirtySDK_ProtoSSL_MatchHostname(uint8_t *param_1,uint8_t *param_2)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c wildcard hostname matcher: case-insensitively compares hostname against certificate pattern allowing '*' (0x2a) to match non-'.' chars.
-// RVAs: retail_167=0x00B70400, steam_167=0x00B6FA60, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B70400, steam_167=0x00B6FA60, ea_169=0x00B72000, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_MatchHostname = 48759u;
 
 // [function] DirtySDK_ProtoSSL_Random | void DirtySDK_ProtoSSL_Random(void)
@@ -123425,17 +123425,17 @@ inline constexpr uint32_t DirtySDK_ProtoSSL_SetSecureState = 48762u;
 
 // [function] DirtySDK_ProtoSSL_SendRecord | uint32_t DirtySDK_ProtoSSL_SendRecord(int param_1,char param_2,uint32_t param_3,int param_4)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c record sender: frames SSLv3 (3,0) record, updates handshake MD5/SHA1 hashes for type 0x16, and computes HMAC with 0x36/0x5c pad string.
-// RVAs: retail_167=0x00B70660, steam_167=0x00B6FCC0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B70660, steam_167=0x00B6FCC0, ea_169=0x00B73B10, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_SendRecord = 48763u;
 
 // [function] DirtySDK_ProtoSSL_RecvRecord | uint32_t DirtySDK_ProtoSSL_RecvRecord(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c record receiver: validates SSLv3 (3,0) record header, content type 0x14..0x17, length, and HMAC using 0x36/0x5c pad string.
-// RVAs: retail_167=0x00B70970, steam_167=0x00B6FFD0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B70970, steam_167=0x00B6FFD0, ea_169=0x00B73F00, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_RecvRecord = 48764u;
 
 // [function] DirtySDK_ProtoSSL_RecvHandshake | int DirtySDK_ProtoSSL_RecvHandshake(char param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c handshake parser: verifies expected message type byte, reads 24-bit big-endian length, and advances parse cursor.
-// RVAs: retail_167=0x00B70E40, steam_167=0x00B704A0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B70E40, steam_167=0x00B704A0, ea_169=0x00B742A0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_RecvHandshake = 48765u;
 
 // [function] DirtySDK_ProtoSSL_Strnstr | int DirtySDK_ProtoSSL_Strnstr(int param_1,int param_2,char *param_3)
@@ -123450,7 +123450,7 @@ inline constexpr uint32_t DirtySDK_ProtoSSL_FindPemCert = 48767u;
 
 // [function] DirtySDK_ProtoSSL_CompareCertIdent | uint32_t DirtySDK_ProtoSSL_CompareCertIdent(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c X.509 identity comparator: compares two parsed certificate Distinguished Name structs field-by-field.
-// RVAs: retail_167=0x00B70FA0, steam_167=0x00B70600, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B70FA0, steam_167=0x00B70600, ea_169=0x00B71D80, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_CompareCertIdent = 48768u;
 
 // [function] DirtySDK_ProtoSSL_DecodeAsn1 | uint8_t * DirtySDK_ProtoSSL_DecodeAsn1(void)
@@ -123470,7 +123470,7 @@ inline constexpr uint32_t DirtySDK_ProtoSSL_ParseCert = 48772u;
 
 // [function] DirtySDK_ProtoSSL_VerifyCertSignature | uint32_t DirtySDK_ProtoSSL_VerifyCertSignature(int param_1,uint32_t param_2)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c signature verifier: runs RSA public operation over certificate signature and compares trailing digest bytes.
-// RVAs: retail_167=0x00B71F10, steam_167=0x00B71570, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B71F10, steam_167=0x00B71570, ea_169=0x00B72140, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_VerifyCertSignature = 48773u;
 
 // [function] DirtySDK_ProtoSSL_VerifyCert | int DirtySDK_ProtoSSL_VerifyCert(int param_1,uint32_t *param_2,int param_3)
@@ -123510,12 +123510,12 @@ inline constexpr uint32_t DirtySDK_ProtoSSLDisconnect = 48780u;
 
 // [function] DirtySDK_ProtoSSL_SendClientHello | uint32_t DirtySDK_ProtoSSL_SendClientHello(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ClientHello builder: emits SSLv3 (3,0) ClientHello with 32-byte random and enabled cipher suites (0x0005, 0x0004).
-// RVAs: retail_167=0x00B72880, steam_167=0x00B71EE0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B72880, steam_167=0x00B71EE0, ea_169=0x00B74330, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_SendClientHello = 48781u;
 
 // [function] DirtySDK_ProtoSSL_RecvServerHello | uint32_t DirtySDK_ProtoSSL_RecvServerHello(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ServerHello parser: validates SSLv3 (3,0), copies 32-byte server random, and looks up cipher suite in table at 0x01140c18.
-// RVAs: retail_167=0x00B72990, steam_167=0x00B71FF0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B72990, steam_167=0x00B71FF0, ea_169=0x00B74650, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_RecvServerHello = 48782u;
 
 // [function] DirtySDK_ProtoSSL_RecvServerCert | uint32_t DirtySDK_ProtoSSL_RecvServerCert(void)
@@ -123525,27 +123525,27 @@ inline constexpr uint32_t DirtySDK_ProtoSSL_RecvServerCert = 48783u;
 
 // [function] DirtySDK_ProtoSSL_SendClientKey | uint32_t DirtySDK_ProtoSSL_SendClientKey(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ClientKeyExchange builder: generates 48-byte SSLv3 pre-master secret, RSA-encrypts it, and derives master secret via MD5/SHA1 'A'/'BB'/'CCC'.
-// RVAs: retail_167=0x00B72AF0, steam_167=0x00B72150, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B72AF0, steam_167=0x00B72150, ea_169=0x00B74D80, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_SendClientKey = 48784u;
 
 // [function] DirtySDK_ProtoSSL_SendChangeCipher | uint32_t DirtySDK_ProtoSSL_SendChangeCipher(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ChangeCipherSpec sender: initializes client write cipher state, sends record, and resets client sequence number.
-// RVAs: retail_167=0x00B72DD0, steam_167=0x00B72430, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B72DD0, steam_167=0x00B72430, ea_169=0x00B755B0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_SendChangeCipher = 48785u;
 
 // [function] DirtySDK_ProtoSSL_SendClientFinish | uint32_t DirtySDK_ProtoSSL_SendClientFinish(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c Client Finished builder: computes SSLv3 Finished digest using 'CLNT' sender constant and 0x36/0x5c HMAC pads.
-// RVAs: retail_167=0x00B72E60, steam_167=0x00B724C0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B72E60, steam_167=0x00B724C0, ea_169=0x00B75790, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_SendClientFinish = 48786u;
 
 // [function] DirtySDK_ProtoSSL_RecvChangeCipher | uint32_t DirtySDK_ProtoSSL_RecvChangeCipher(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c ChangeCipherSpec receiver: initializes server read cipher state and resets server sequence number.
-// RVAs: retail_167=0x00B73030, steam_167=0x00B72690, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B73030, steam_167=0x00B72690, ea_169=0x00B756B0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_RecvChangeCipher = 48787u;
 
 // [function] DirtySDK_ProtoSSL_RecvServerFinish | uint32_t DirtySDK_ProtoSSL_RecvServerFinish(uint8_t *param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK protossl.c Server Finished verifier: checks SSLv3 Finished digest using 'SRVR' sender constant and 0x36/0x5c HMAC pads.
-// RVAs: retail_167=0x00B730A0, steam_167=0x00B72700, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B730A0, steam_167=0x00B72700, ea_169=0x00B75810, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoSSL_RecvServerFinish = 48788u;
 
 // [function] DirtySDK_ProtoSSLUpdate | void DirtySDK_ProtoSSLUpdate(int *param_1)
@@ -123620,7 +123620,7 @@ inline constexpr uint32_t DirtySDK_HttpManager_ResetPipeline = 48802u;
 
 // [function] DirtySDK_HttpManager_CustomHeaderCallback | void DirtySDK_HttpManager_CustomHeaderCallback(void)
 // Wave 98: parallel callbacks, descriptor tables & newly-uncovered UTF16/PE strings: Custom header callback passed as the second argument to DirtySDK_ProtoHttp_Callback in DirtySDK_HttpManager_AllocHttpRef alongside DirtySDK_HttpManager_RecvHeaderCallback.
-// RVAs: retail_167=0x00B74300, steam_167=0x00B73960, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B74300, steam_167=0x00B73960, ea_169=0x00B77800, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_HttpManager_CustomHeaderCallback = 48803u;
 
 // [function] DirtySDK_HttpManager_RecvHeaderCallback | uint32_t DirtySDK_HttpManager_RecvHeaderCallback(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4)
@@ -123725,7 +123725,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttpManager_Update = 48828u;
 
 // [function] DirtySDK_ProtoHttpManager_IdleCallback | void DirtySDK_ProtoHttpManager_IdleCallback(uint32_t param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpManager idle callback wrapper forwarding to ProtoHttpManager_Update.
-// RVAs: retail_167=0x00B75410, steam_167=0x00B74A70, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B75410, steam_167=0x00B74A70, ea_169=0x00B78DB0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttpManager_IdleCallback = 48829u;
 
 // [function] DirtySDK_ProtoHttpManager_Destroy | void DirtySDK_ProtoHttpManager_Destroy(uint32_t *param_1)
@@ -123760,7 +123760,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_Reset = 48835u;
 
 // [function] DirtySDK_ProtoHttp_SetAppendHeader | uint32_t DirtySDK_ProtoHttp_SetAppendHeader(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper reallocating the append-header buffer under tag 'phtp' (0x70687470) for the 'apnd' control selector.
-// RVAs: retail_167=0x00B757F0, steam_167=0x00B74E50, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B757F0, steam_167=0x00B74E50, ea_169=0x00B79080, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_SetAppendHeader = 48836u;
 
 // [function] DirtySDK_ProtoHttp_FormatHeader | int DirtySDK_ProtoHttp_FormatHeader(int param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,int param_6)
@@ -123790,7 +123790,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_FindHeaderValue = 48841u;
 
 // [function] DirtySDK_ProtoHttp_ExtractHeaderValue | int DirtySDK_ProtoHttp_ExtractHeaderValue(int param_1,uint32_t *param_2)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpExtractHeaderValue copying an HTTP header value while unfolding CRLF space/tab continuation lines.
-// RVAs: retail_167=0x00B75DF0, steam_167=0x00B75450, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B75DF0, steam_167=0x00B75450, ea_169=0x00B84920, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_ExtractHeaderValue = 48842u;
 
 // [function] DirtySDK_ProtoHttp_FormatUrl | int DirtySDK_ProtoHttp_FormatUrl(int param_1,uint32_t param_2)
@@ -123800,7 +123800,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_FormatUrl = 48843u;
 
 // [function] DirtySDK_ProtoHttp_ResizeInputBuffer | uint32_t DirtySDK_ProtoHttp_ResizeInputBuffer(int param_1)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper reallocating the input buffer under tag 'phtp', preserving unread bytes, and freeing the old buffer.
-// RVAs: retail_167=0x00B75F60, steam_167=0x00B755C0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B75F60, steam_167=0x00B755C0, ea_169=0x00B797C0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_ResizeInputBuffer = 48844u;
 
 // [function] DirtySDK_ProtoHttp_CompactBuffer | int DirtySDK_ProtoHttp_CompactBuffer(void)
@@ -123810,7 +123810,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_CompactBuffer = 48845u;
 
 // [function] DirtySDK_ProtoHttp_ParseHeaderCode | int DirtySDK_ProtoHttp_ParseHeaderCode(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpParseHeaderCode skipping the HTTP version token and whitespace to parse the decimal response status code.
-// RVAs: retail_167=0x00B76020, steam_167=0x00B75680, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B76020, steam_167=0x00B75680, ea_169=0x00B849C0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_ParseHeaderCode = 48846u;
 
 // [function] DirtySDK_ProtoHttp_ParseResponse | uint32_t DirtySDK_ProtoHttp_ParseResponse(void)
@@ -123825,7 +123825,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_ProcessRedirect = 48848u;
 
 // [function] DirtySDK_ProtoHttp_RecvChunked | int DirtySDK_ProtoHttp_RecvChunked(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper parsing hexadecimal chunked transfer-encoding chunk lengths terminated by CRLF via strtol base 16.
-// RVAs: retail_167=0x00B763B0, steam_167=0x00B75A10, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B763B0, steam_167=0x00B75A10, ea_169=0x00B79B70, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_RecvChunked = 48849u;
 
 // [function] DirtySDK_ProtoHttp_SendData | int DirtySDK_ProtoHttp_SendData(void)
@@ -123835,7 +123835,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_SendData = 48850u;
 
 // [function] DirtySDK_ProtoHttp_SendRequestData | int DirtySDK_ProtoHttp_SendRequestData(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper transmitting queued request headers/data via ProtoSSLSend and advancing offset and remaining count.
-// RVAs: retail_167=0x00B764B0, steam_167=0x00B75B10, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B764B0, steam_167=0x00B75B10, ea_169=0x00B79CC0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_SendRequestData = 48851u;
 
 // [function] DirtySDK_ProtoHttp_SendChunked | int DirtySDK_ProtoHttp_SendChunked(uint32_t param_1,int param_2)
@@ -123845,7 +123845,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_SendChunked = 48852u;
 
 // [function] DirtySDK_ProtoHttp_RecvHeader | int DirtySDK_ProtoHttp_RecvHeader(void)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttp helper reading response header lines byte-by-byte via ProtoSSLRecv and ignoring 100 Continue status codes.
-// RVAs: retail_167=0x00B765E0, steam_167=0x00B75C40, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B765E0, steam_167=0x00B75C40, ea_169=0x00B79E50, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_RecvHeader = 48853u;
 
 // [function] DirtySDK_ProtoHttp_Callback | void DirtySDK_ProtoHttp_Callback(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
@@ -123920,7 +123920,7 @@ inline constexpr uint32_t DirtySDK_ProtoHttp_Create = 48867u;
 
 // [function] DirtySDK_ProtoHttp_Recv | int DirtySDK_ProtoHttp_Recv(int param_1,int param_2,int param_3,int param_4)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK ProtoHttpRecv checking state/overflow, compacting the buffer, and reading via RecvChunked or direct buffer copy.
-// RVAs: retail_167=0x00B771B0, steam_167=0x00B76810, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B771B0, steam_167=0x00B76810, ea_169=0x00B7A3B0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_ProtoHttp_Recv = 48868u;
 
 // [function] DirtySDK_ProtoHttp_RecvAll | int DirtySDK_ProtoHttp_RecvAll(int param_1,int param_2,int param_3)
@@ -124100,7 +124100,7 @@ inline constexpr uint32_t DirtySDK_CryptSha1_Final = 48907u;
 
 // [function] DirtySDK_CryptAes_KeySchedule | void DirtySDK_CryptAes_KeySchedule(uint16_t *param_1,uint32_t *param_2)
 // Wave 88: parallel COTS libraries (Media/Mono/GC/Lua/LibTomMath/DirtySDK): DirtySDK CryptAes key expansion supporting 16-byte (10 rounds) and 32-byte (14 rounds) keys using the Rcon table at 0x01141978.
-// RVAs: retail_167=0x00B796D0, steam_167=0x00B78D30, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B796D0, steam_167=0x00B78D30, ea_169=0x00B843A0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptAes_KeySchedule = 48908u;
 
 // [function] DirtySDK_CryptAes_InvMixColumns | uint32_t DirtySDK_CryptAes_InvMixColumns(void)
@@ -124135,7 +124135,7 @@ inline constexpr uint32_t DirtySDK_CryptAes_DecryptCbc = 48914u;
 
 // [function] DirtySDK_CryptAes_Init | void DirtySDK_CryptAes_Init(uint32_t param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Zeroes the 500-byte AES context, runs DirtySDK_CryptAes_KeySchedule, and applies InvKeySchedule (0x00B798E0) when param_4 == 1; called by ProtoSSL_SendChangeCipher/RecvChangeCipher.
-// RVAs: retail_167=0x00B7A250, steam_167=0x00B798B0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A250, steam_167=0x00B798B0, ea_169=0x00B84540, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptAes_Init = 48915u;
 
 // [function] DirtySDK_CryptAes_Encrypt | void DirtySDK_CryptAes_Encrypt(void)
@@ -124165,52 +124165,52 @@ inline constexpr uint32_t DirtySDK_CryptHash_Update16 = 48920u;
 
 // [function] DirtySDK_CryptMD5_Final | void DirtySDK_CryptMD5_Final(int *param_1,int *param_2,int param_3)
 // Wave 69: DirtySDK cryptmd5.c — pads remaining MD5 block, transforms, and writes 16-byte digest.
-// RVAs: retail_167=0x00B7A590, steam_167=0x00B79BF0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A590, steam_167=0x00B79BF0, ea_169=0x00B85EF0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptMD5_Final = 48921u;
 
 // [function] DirtySDK_CryptRSA_Add | void DirtySDK_CryptRSA_Add(int param_1)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Multi-precision unsigned addition over 16-bit big-endian limbs with carry propagation, called by DirtySDK_CryptRSA_ModMul (0x00B7A690).
-// RVAs: retail_167=0x00B7A5F0, steam_167=0x00B79C50, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A5F0, steam_167=0x00B79C50, ea_169=0x00B82380, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_Add = 48922u;
 
 // [function] DirtySDK_CryptRSA_Sub | void DirtySDK_CryptRSA_Sub(int param_1)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Multi-precision unsigned subtraction over 16-bit big-endian limbs with borrow propagation, called by DirtySDK_CryptRSA_ModMul (0x00B7A690).
-// RVAs: retail_167=0x00B7A640, steam_167=0x00B79CA0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A640, steam_167=0x00B79CA0, ea_169=0x00B823E0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_Sub = 48923u;
 
 // [function] DirtySDK_CryptRSA_ModMul | void DirtySDK_CryptRSA_ModMul(uint32_t param_1,int param_2)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Bit-by-bit modular multiplication using 512-byte work buffers and DirtySDK_CryptRSA_Add/Sub, called by DirtySDK_CryptRSA_ModExp (0x00B7A850).
-// RVAs: retail_167=0x00B7A690, steam_167=0x00B79CF0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A690, steam_167=0x00B79CF0, ea_169=0x00B82440, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_ModMul = 48924u;
 
 // [function] DirtySDK_CryptRSA_BytesToLimbs | int DirtySDK_CryptRSA_BytesToLimbs(uint8_t *param_1)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Converts a big-endian byte array into zero-padded 16-bit big-endian limbs for DirtySDK_CryptRSA_ModExp (0x00B7A850).
-// RVAs: retail_167=0x00B7A7B0, steam_167=0x00B79E10, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A7B0, steam_167=0x00B79E10, ea_169=0x00B825B0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_BytesToLimbs = 48925u;
 
 // [function] DirtySDK_CryptRSA_ModExp | void DirtySDK_CryptRSA_ModExp(uint8_t *param_1,uint32_t param_2,int param_3,int param_4)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Modular exponentiation converting inputs via 0x00B7A7B0 and squaring/multiplying via 0x00B7A690 with fast paths for exponents 3 and 0x11.
-// RVAs: retail_167=0x00B7A850, steam_167=0x00B79EB0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7A850, steam_167=0x00B79EB0, ea_169=0x00B82690, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_ModExp = 48926u;
 
 // [function] DirtySDK_CryptRSA_Init | void DirtySDK_CryptRSA_Init(int *param_1,uint32_t param_2,int param_3,uint32_t param_4,int param_5)
 // Wave 91: parallel sandwiched (100% named callers & callees): Clamps modulus and exponent sizes to 0x200 (512 bytes), stores lengths at +0/+4, and memcpys modulus to +0x408 and exponent to +0x609; matches DirtySDK CryptRSAInit and is called by VerifyCertSignature and SendClientKey.
-// RVAs: retail_167=0x00B7AC00, steam_167=0x00B7A260, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7AC00, steam_167=0x00B7A260, ea_169=0x00B827F0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_Init = 48927u;
 
 // [function] DirtySDK_CryptRSA_InitMaster | void DirtySDK_CryptRSA_InitMaster(int *param_1,uint32_t param_2,int param_3)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Applies PKCS#1 v1.5 type-2 padding (0x00, 0x02, nonzero LCG bytes seeded with DirtySDK_NetTick and *0x10dcd, 0x00) into CryptRSAT+8; called by DirtySDK_ProtoSSL_SendClientKey.
-// RVAs: retail_167=0x00B7AC60, steam_167=0x00B7A2C0, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7AC60, steam_167=0x00B7A2C0, ea_169=0x00B828A0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_InitMaster = 48928u;
 
 // [function] DirtySDK_CryptRSA_InitSignature | void DirtySDK_CryptRSA_InitSignature(void)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Copies signature bytes into the CryptRSA work buffer via memcpy tail-call, called by DirtySDK_ProtoSSL_VerifyCertSignature adjacent to InitMaster and Encrypt.
-// RVAs: retail_167=0x00B7ACF0, steam_167=0x00B7A350, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7ACF0, steam_167=0x00B7A350, ea_169=0x00B829A0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_InitSignature = 48929u;
 
 // [function] DirtySDK_CryptRSA_Encrypt | void DirtySDK_CryptRSA_Encrypt(uint32_t *param_1)
 // Wave 92: parallel COTS pass 2 (exhaustive Media/Mono/eglib/GC/Lua/LibTomMath/DirtySDK): Performs in-place modular exponentiation on CryptRSAT work buffer (param_1+2) via 0x00B7A850; called by ProtoSSL_VerifyCertSignature and ProtoSSL_SendClientKey.
-// RVAs: retail_167=0x00B7AD00, steam_167=0x00B7A360, ea_169=unmapped, origin_169=unmapped
+// RVAs: retail_167=0x00B7AD00, steam_167=0x00B7A360, ea_169=0x00B829E0, origin_169=unmapped
 inline constexpr uint32_t DirtySDK_CryptRSA_Encrypt = 48930u;
 
 // [function] DirtySDK_Base64_Decode | uint32_t DirtySDK_Base64_Decode(int param_1,int param_2,int param_3)

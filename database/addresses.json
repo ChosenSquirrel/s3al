@@ -188495,7 +188495,7 @@
       "rvas": {
         "retail_167": "0x00492370",
         "steam_167": "0x00492ED0",
-        "ea_169": null,
+        "ea_169": "0x00493580",
         "origin_169": null
       }
     },
@@ -215249,7 +215249,7 @@
       "rvas": {
         "retail_167": "0x005906A0",
         "steam_167": "0x00591C80",
-        "ea_169": "0x0038A3C0",
+        "ea_169": null,
         "origin_169": null
       }
     },
@@ -224643,7 +224643,7 @@
       "rvas": {
         "retail_167": "0x005F2FD0",
         "steam_167": "0x005F47F0",
-        "ea_169": null,
+        "ea_169": "0x005F1BC0",
         "origin_169": null
       }
     },
@@ -323035,7 +323035,7 @@
       "rvas": {
         "retail_167": "0x00AF0B90",
         "steam_167": "0x00AEFED0",
-        "ea_169": null,
+        "ea_169": "0x00BA3570",
         "origin_169": null
       }
     },
@@ -345295,7 +345295,7 @@
       "rvas": {
         "retail_167": "0x00B6F9D0",
         "steam_167": "0x00B6F030",
-        "ea_169": null,
+        "ea_169": "0x00B6FBF0",
         "origin_169": null
       }
     },
@@ -345309,7 +345309,7 @@
       "rvas": {
         "retail_167": "0x00B6FA10",
         "steam_167": "0x00B6F070",
-        "ea_169": null,
+        "ea_169": "0x00B6FC00",
         "origin_169": null
       }
     },
@@ -345407,7 +345407,7 @@
       "rvas": {
         "retail_167": "0x00B700F0",
         "steam_167": "0x00B6F750",
-        "ea_169": null,
+        "ea_169": "0x00B70870",
         "origin_169": null
       }
     },
@@ -345533,7 +345533,7 @@
       "rvas": {
         "retail_167": "0x00B70400",
         "steam_167": "0x00B6FA60",
-        "ea_169": null,
+        "ea_169": "0x00B72000",
         "origin_169": null
       }
     },
@@ -345575,7 +345575,7 @@
       "rvas": {
         "retail_167": "0x00B70660",
         "steam_167": "0x00B6FCC0",
-        "ea_169": null,
+        "ea_169": "0x00B73B10",
         "origin_169": null
       }
     },
@@ -345589,7 +345589,7 @@
       "rvas": {
         "retail_167": "0x00B70970",
         "steam_167": "0x00B6FFD0",
-        "ea_169": null,
+        "ea_169": "0x00B73F00",
         "origin_169": null
       }
     },
@@ -345603,7 +345603,7 @@
       "rvas": {
         "retail_167": "0x00B70E40",
         "steam_167": "0x00B704A0",
-        "ea_169": null,
+        "ea_169": "0x00B742A0",
         "origin_169": null
       }
     },
@@ -345645,7 +345645,7 @@
       "rvas": {
         "retail_167": "0x00B70FA0",
         "steam_167": "0x00B70600",
-        "ea_169": null,
+        "ea_169": "0x00B71D80",
         "origin_169": null
       }
     },
@@ -345701,7 +345701,7 @@
       "rvas": {
         "retail_167": "0x00B71F10",
         "steam_167": "0x00B71570",
-        "ea_169": null,
+        "ea_169": "0x00B72140",
         "origin_169": null
       }
     },
@@ -345813,7 +345813,7 @@
       "rvas": {
         "retail_167": "0x00B72880",
         "steam_167": "0x00B71EE0",
-        "ea_169": null,
+        "ea_169": "0x00B74330",
         "origin_169": null
       }
     },
@@ -345827,7 +345827,7 @@
       "rvas": {
         "retail_167": "0x00B72990",
         "steam_167": "0x00B71FF0",
-        "ea_169": null,
+        "ea_169": "0x00B74650",
         "origin_169": null
       }
     },
@@ -345855,7 +345855,7 @@
       "rvas": {
         "retail_167": "0x00B72AF0",
         "steam_167": "0x00B72150",
-        "ea_169": null,
+        "ea_169": "0x00B74D80",
         "origin_169": null
       }
     },
@@ -345869,7 +345869,7 @@
       "rvas": {
         "retail_167": "0x00B72DD0",
         "steam_167": "0x00B72430",
-        "ea_169": null,
+        "ea_169": "0x00B755B0",
         "origin_169": null
       }
     },
@@ -345883,7 +345883,7 @@
       "rvas": {
         "retail_167": "0x00B72E60",
         "steam_167": "0x00B724C0",
-        "ea_169": null,
+        "ea_169": "0x00B75790",
         "origin_169": null
       }
     },
@@ -345897,7 +345897,7 @@
       "rvas": {
         "retail_167": "0x00B73030",
         "steam_167": "0x00B72690",
-        "ea_169": null,
+        "ea_169": "0x00B756B0",
         "origin_169": null
       }
     },
@@ -345911,7 +345911,7 @@
       "rvas": {
         "retail_167": "0x00B730A0",
         "steam_167": "0x00B72700",
-        "ea_169": null,
+        "ea_169": "0x00B75810",
         "origin_169": null
       }
     },
@@ -346121,7 +346121,7 @@
       "rvas": {
         "retail_167": "0x00B74300",
         "steam_167": "0x00B73960",
-        "ea_169": null,
+        "ea_169": "0x00B77800",
         "origin_169": null
       }
     },
@@ -346415,7 +346415,7 @@
       "rvas": {
         "retail_167": "0x00B75410",
         "steam_167": "0x00B74A70",
-        "ea_169": null,
+        "ea_169": "0x00B78DB0",
         "origin_169": null
       }
     },
@@ -346513,7 +346513,7 @@
       "rvas": {
         "retail_167": "0x00B757F0",
         "steam_167": "0x00B74E50",
-        "ea_169": null,
+        "ea_169": "0x00B79080",
         "origin_169": null
       }
     },
@@ -346597,7 +346597,7 @@
       "rvas": {
         "retail_167": "0x00B75DF0",
         "steam_167": "0x00B75450",
-        "ea_169": null,
+        "ea_169": "0x00B84920",
         "origin_169": null
       }
     },
@@ -346625,7 +346625,7 @@
       "rvas": {
         "retail_167": "0x00B75F60",
         "steam_167": "0x00B755C0",
-        "ea_169": null,
+        "ea_169": "0x00B797C0",
         "origin_169": null
       }
     },
@@ -346653,7 +346653,7 @@
       "rvas": {
         "retail_167": "0x00B76020",
         "steam_167": "0x00B75680",
-        "ea_169": null,
+        "ea_169": "0x00B849C0",
         "origin_169": null
       }
     },
@@ -346695,7 +346695,7 @@
       "rvas": {
         "retail_167": "0x00B763B0",
         "steam_167": "0x00B75A10",
-        "ea_169": null,
+        "ea_169": "0x00B79B70",
         "origin_169": null
       }
     },
@@ -346723,7 +346723,7 @@
       "rvas": {
         "retail_167": "0x00B764B0",
         "steam_167": "0x00B75B10",
-        "ea_169": null,
+        "ea_169": "0x00B79CC0",
         "origin_169": null
       }
     },
@@ -346751,7 +346751,7 @@
       "rvas": {
         "retail_167": "0x00B765E0",
         "steam_167": "0x00B75C40",
-        "ea_169": null,
+        "ea_169": "0x00B79E50",
         "origin_169": null
       }
     },
@@ -346961,7 +346961,7 @@
       "rvas": {
         "retail_167": "0x00B771B0",
         "steam_167": "0x00B76810",
-        "ea_169": null,
+        "ea_169": "0x00B7A3B0",
         "origin_169": null
       }
     },
@@ -347465,7 +347465,7 @@
       "rvas": {
         "retail_167": "0x00B796D0",
         "steam_167": "0x00B78D30",
-        "ea_169": null,
+        "ea_169": "0x00B843A0",
         "origin_169": null
       }
     },
@@ -347563,7 +347563,7 @@
       "rvas": {
         "retail_167": "0x00B7A250",
         "steam_167": "0x00B798B0",
-        "ea_169": null,
+        "ea_169": "0x00B84540",
         "origin_169": null
       }
     },
@@ -347647,7 +347647,7 @@
       "rvas": {
         "retail_167": "0x00B7A590",
         "steam_167": "0x00B79BF0",
-        "ea_169": null,
+        "ea_169": "0x00B85EF0",
         "origin_169": null
       }
     },
@@ -347661,7 +347661,7 @@
       "rvas": {
         "retail_167": "0x00B7A5F0",
         "steam_167": "0x00B79C50",
-        "ea_169": null,
+        "ea_169": "0x00B82380",
         "origin_169": null
       }
     },
@@ -347675,7 +347675,7 @@
       "rvas": {
         "retail_167": "0x00B7A640",
         "steam_167": "0x00B79CA0",
-        "ea_169": null,
+        "ea_169": "0x00B823E0",
         "origin_169": null
       }
     },
@@ -347689,7 +347689,7 @@
       "rvas": {
         "retail_167": "0x00B7A690",
         "steam_167": "0x00B79CF0",
-        "ea_169": null,
+        "ea_169": "0x00B82440",
         "origin_169": null
       }
     },
@@ -347703,7 +347703,7 @@
       "rvas": {
         "retail_167": "0x00B7A7B0",
         "steam_167": "0x00B79E10",
-        "ea_169": null,
+        "ea_169": "0x00B825B0",
         "origin_169": null
       }
     },
@@ -347717,7 +347717,7 @@
       "rvas": {
         "retail_167": "0x00B7A850",
         "steam_167": "0x00B79EB0",
-        "ea_169": null,
+        "ea_169": "0x00B82690",
         "origin_169": null
       }
     },
@@ -347731,7 +347731,7 @@
       "rvas": {
         "retail_167": "0x00B7AC00",
         "steam_167": "0x00B7A260",
-        "ea_169": null,
+        "ea_169": "0x00B827F0",
         "origin_169": null
       }
     },
@@ -347745,7 +347745,7 @@
       "rvas": {
         "retail_167": "0x00B7AC60",
         "steam_167": "0x00B7A2C0",
-        "ea_169": null,
+        "ea_169": "0x00B828A0",
         "origin_169": null
       }
     },
@@ -347759,7 +347759,7 @@
       "rvas": {
         "retail_167": "0x00B7ACF0",
         "steam_167": "0x00B7A350",
-        "ea_169": null,
+        "ea_169": "0x00B829A0",
         "origin_169": null
       }
     },
@@ -347773,7 +347773,7 @@
       "rvas": {
         "retail_167": "0x00B7AD00",
         "steam_167": "0x00B7A360",
-        "ea_169": null,
+        "ea_169": "0x00B829E0",
         "origin_169": null
       }
     },
