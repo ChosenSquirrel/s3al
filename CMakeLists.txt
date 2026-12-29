@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 project(
     s3al
-    VERSION 0.1.0
+    VERSION 1.0.0
     DESCRIPTION "Sims 3 Address Library (s3al) - Universal .asi compatibility bridge"
     LANGUAGES CXX
 )

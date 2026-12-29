@@ -29,8 +29,8 @@ Now, instead of hardcoding version-specific hex addresses in `.asi` code (or mai
 ## For Players: How To Install
 
 1. Ensure you have an `.asi` loader installed for *The Sims 3* (such as [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader)).
-2. Download the latest `s3al-win32.zip` from **Releases**.
-3. Drop **`s3al.asi`** and **`s3al.bin`** (plus optional `s3al.ini`) into your game's `Game\Bin` folder (next to `TS3W.exe` / `TS3.exe`).
+2. Download **`s3al-v1.0.0-player.zip`** (or the latest `s3al-*-player.zip`) from [**Releases**](https://github.com/minervamagicka/s3al/releases/latest).
+3. Extract **`s3al.asi`** and **`s3al.bin`** (plus optional `s3al.ini`) directly into your game's `Game\Bin` folder (next to `TS3W.exe` / `TS3.exe`).
 
 That's it. You literally do not have to worry about anything else here, go and be free my child.
 
@@ -52,7 +52,7 @@ But how do you use s3al, you may be asking...
 
 ### Option A: Single-Header Drop-In (Visual Studio `.vcxproj` / Any Build System)
 
-Copy [`include/s3al.hpp`](include/s3al.hpp) (and optionally [`include/s3al_ids.hpp`](include/s3al_ids.hpp) for named ID constants) into your project's include folder. That's literally it. For those devs who rely heavily on AI coding agents, just point it at this repo I guess and it should figure out what to do from there.
+Copy [`include/s3al.hpp`](include/s3al.hpp) (and optionally [`include/s3al_ids.hpp`](include/s3al_ids.hpp) for named ID constants) — or grab `s3al-v1.0.0-sdk.zip` from [**Releases**](https://github.com/minervamagicka/s3al/releases/latest) — into your project's include folder. That's literally it. For those devs who rely heavily on AI coding agents, just point it at this repo I guess and it should figure out what to do from there.
 
 ### Option B: CMake (`FetchContent` or Git Submodule)
 
@@ -62,7 +62,7 @@ include(FetchContent)
 FetchContent_Declare(
     s3al
     GIT_REPOSITORY https://github.com/minervamagicka/s3al.git
-    GIT_TAG        main # or pin a release tag like v0.1.0
+    GIT_TAG        v1.0.0 # or track `main` for latest symbol names
 )
 FetchContent_MakeAvailable(s3al)
 
@@ -173,7 +173,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) also builds `s3al.asi`, compiles `s3al.bin`, runs all tests, and packages `s3al-win32.zip` automatically on every push and release tag (`v*`).
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) also builds `s3al.asi`, compiles `s3al.bin`, runs all tests, and packages both `s3al-<version>-player.zip` and `s3al-<version>-sdk.zip` automatically on every push and release tag (`v*`).
 
 ---
 

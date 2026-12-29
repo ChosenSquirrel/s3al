@@ -10,6 +10,8 @@ jobs:
   build-win32:
     name: MSVC Win32 (x86) Build & Tests
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -37,27 +39,40 @@ jobs:
       - name: Run C++ Database unit tests
         run: ctest --test-dir build -C Release --output-on-failure
 
-      - name: Stage Release Bundle
+      - name: Stage Release Bundles (Player & SDK)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path staging/Game/Bin, staging/sdk/include | Out-Null
-          Copy-Item build/Release/s3al.asi staging/Game/Bin/s3al.asi
-          Copy-Item dist/s3al.bin staging/Game/Bin/s3al.bin
-          Copy-Item config/s3al.ini staging/Game/Bin/s3al.ini
-          Copy-Item include/s3al.hpp staging/sdk/include/s3al.hpp
-          Copy-Item include/s3al_ids.hpp staging/sdk/include/s3al_ids.hpp
-          Copy-Item README.md, LICENSE staging/
-          Compress-Archive -Path staging/* -DestinationPath s3al-win32.zip -Force
+          $tag = if ("${{ github.ref }}" -like "refs/tags/v*") { "${{ github.ref_name }}" } else { "win32" }
 
-      - name: Upload Build Artifact
+          # 1. Player bundle: flat layout ready to extract directly into Game\Bin
+          New-Item -ItemType Directory -Force -Path staging_player | Out-Null
+          Copy-Item build/Release/s3al.asi staging_player/s3al.asi
+          Copy-Item dist/s3al.bin staging_player/s3al.bin
+          Copy-Item config/s3al.ini staging_player/s3al.ini
+          Copy-Item LICENSE staging_player/LICENSE.txt
+          Compress-Archive -Path staging_player/* -DestinationPath "s3al-$tag-player.zip" -Force
+
+          # 2. Modder SDK bundle: client headers + example mod source + docs
+          New-Item -ItemType Directory -Force -Path staging_sdk/include, staging_sdk/examples | Out-Null
+          Copy-Item include/s3al.hpp staging_sdk/include/s3al.hpp
+          Copy-Item include/s3al_ids.hpp staging_sdk/include/s3al_ids.hpp
+          Copy-Item examples/example_mod.cpp staging_sdk/examples/example_mod.cpp
+          Copy-Item README.md, LICENSE staging_sdk/
+          Compress-Archive -Path staging_sdk/* -DestinationPath "s3al-$tag-sdk.zip" -Force
+
+      - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: s3al-win32
-          path: s3al-win32.zip
+          name: s3al-win32-bundles
+          path: |
+            s3al-*-player.zip
+            s3al-*-sdk.zip
 
       - name: Publish GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: s3al-win32.zip
+          files: |
+            s3al-*-player.zip
+            s3al-*-sdk.zip
           generate_release_notes: true
